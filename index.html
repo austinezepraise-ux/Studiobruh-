@@ -106,17 +106,89 @@
         </div>
       </section>
 
-      <section class="screen" id="creatorScreen">
-        <p class="eyebrow">01 / CHARACTER DESIGN</p>
-        <h2>Creator Studio</h2>
-        <p class="page-description">Your virtual creators start here.</p>
-        <div class="workspace-card">
-          <div class="empty-icon">✦</div>
-          <h3>Your creator workspace</h3>
-          <p>We'll add character images, identity consistency and creator profiles here.</p>
-          <span class="coming-soon">CREATOR TOOLS COMING NEXT</span>
-        </div>
-      </section>
+      
+<section class="screen" id="creatorScreen">
+  <p class="eyebrow">01 / CHARACTER DESIGN</p>
+  <h2>Creator Studio</h2>
+  <p class="page-description">
+    Design your virtual creator. Give them a personality, voice and identity.
+  </p>
+
+  <div class="creator-layout">
+
+    <div class="workspace-card creator-form">
+      <h3>✦ Build your creator</h3>
+      <p>Start by defining your creator's identity.</p>
+
+      <label for="creatorName">Creator name</label>
+      <input type="text" id="creatorName" placeholder="e.g. Ava Rose">
+
+      <label for="creatorDescription">Creator description</label>
+      <textarea id="creatorDescription" placeholder="Describe your creator's appearance and style..."></textarea>
+
+      <label for="creatorPersonality">Personality</label>
+      <select id="creatorPersonality">
+        <option value="">Choose a personality</option>
+        <option>Sunny and bubbly</option>
+        <option>Luxury and elegant</option>
+        <option>Confident and bold</option>
+        <option>Calm and educational</option>
+        <option>Funny and playful</option>
+      </select>
+
+      <label for="creatorVoice">Speaking style</label>
+      <select id="creatorVoice">
+        <option value="">Choose a speaking style</option>
+        <option>Natural and conversational</option>
+        <option>Energetic and expressive</option>
+        <option>Soft and soothing</option>
+        <option>Confident and persuasive</option>
+      </select>
+
+      <label for="creatorAccent">Voice accent</label>
+      <select id="creatorAccent">
+        <option value="">Choose an accent</option>
+        <option>American English</option>
+        <option>British English</option>
+        <option>Nigerian English</option>
+        <option>Neutral English</option>
+      </select>
+
+      <label for="creatorReference">Creator reference image</label>
+      <input type="file" id="creatorReference" accept="image/*">
+
+      <button class="primary-button" id="saveCreator">
+        SAVE CREATOR PROFILE ✦
+      </button>
+    </div>
+
+    <div class="workspace-card creator-preview">
+      <p class="eyebrow">YOUR CREATOR PREVIEW</p>
+
+      <div class="creator-image-preview" id="creatorImagePreview">
+        <span>✦</span>
+        <p>Your creator image will appear here.</p>
+      </div>
+
+      <h3 id="previewCreatorName">Your Creator</h3>
+      <p id="previewCreatorDescription">
+        Your creator's description will appear here.
+      </p>
+
+      <div class="preview-details">
+        <p><strong>Personality:</strong> <span id="previewPersonality">Not selected</span></p>
+        <p><strong>Speaking style:</strong> <span id="previewVoice">Not selected</span></p>
+        <p><strong>Accent:</strong> <span id="previewAccent">Not selected</span></p>
+      </div>
+
+      <span class="coming-soon" id="creatorStatus">
+        CREATOR NOT SAVED
+      </span>
+    </div>
+
+  </div>
+</section>
+
 
       <section class="screen" id="productScreen">
         <p class="eyebrow">02 / PRODUCT PRESENTATION</p>
