@@ -560,14 +560,7 @@ newProduct.addEventListener("click", function () {
 renderProductLibrary();
 
 
-    productStatus.textContent = "CAMPAIGN LOADED ✓";
-  } catch (error) {
-    console.error("Could not load product campaign:", error);
-  }
-}
-
-loadProductProfile();
-
+    
 // VIDEO STUDIO FUNCTIONALITY
 
 const videoCreator = document.getElementById("videoCreator");
