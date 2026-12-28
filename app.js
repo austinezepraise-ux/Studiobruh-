@@ -150,4 +150,36 @@ saveCreatorButton.addEventListener("click", function () {
   }
 });
 
+// LOAD PREVIOUSLY SAVED CREATOR PROFILE
+
+function loadCreatorProfile() {
+  try {
+    const savedProfile = localStorage.getItem("studiobruhCreatorProfile");
+
+    if (!savedProfile) return;
+
+    const profile = JSON.parse(savedProfile);
+
+    creatorName.value = profile.name || "";
+    creatorDescription.value = profile.description || "";
+    creatorPersonality.value = profile.personality || "";
+    creatorVoice.value = profile.speakingStyle || "";
+    creatorAccent.value = profile.accent || "";
+
+    previewCreatorName.textContent = profile.name || "Your Creator";
+    previewCreatorDescription.textContent =
+      profile.description || "No description added yet.";
+
+    previewPersonality.textContent = profile.personality || "Not selected";
+    previewVoice.textContent = profile.speakingStyle || "Not selected";
+    previewAccent.textContent = profile.accent || "Not selected";
+
+    creatorStatus.textContent = "PROFILE LOADED ✓";
+  } catch (error) {
+    console.error("Could not load creator profile:", error);
+  }
+}
+
+loadCreatorProfile();
+
 console.log("STUDIOBRUH loaded successfully!");
