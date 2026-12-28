@@ -58,4 +58,96 @@ navigationButtons.forEach(button => {
   });
 });
 
+// CREATOR STUDIO FUNCTIONALITY
+
+const creatorName = document.getElementById("creatorName");
+const creatorDescription = document.getElementById("creatorDescription");
+const creatorPersonality = document.getElementById("creatorPersonality");
+const creatorVoice = document.getElementById("creatorVoice");
+const creatorAccent = document.getElementById("creatorAccent");
+const creatorReference = document.getElementById("creatorReference");
+
+const saveCreatorButton = document.getElementById("saveCreator");
+
+const previewCreatorName = document.getElementById("previewCreatorName");
+const previewCreatorDescription = document.getElementById("previewCreatorDescription");
+const previewPersonality = document.getElementById("previewPersonality");
+const previewVoice = document.getElementById("previewVoice");
+const previewAccent = document.getElementById("previewAccent");
+const creatorImagePreview = document.getElementById("creatorImagePreview");
+const creatorStatus = document.getElementById("creatorStatus");
+
+// Update preview when an image is selected
+creatorReference.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function (event) {
+    creatorImagePreview.innerHTML = "";
+
+    const image = document.createElement("img");
+    image.src = event.target.result;
+    image.alt = "Creator reference image";
+
+    creatorImagePreview.appendChild(image);
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// Save creator profile and update preview
+saveCreatorButton.addEventListener("click", function () {
+  const name = creatorName.value.trim();
+
+  if (!name) {
+    alert("Please enter your creator's name.");
+    creatorName.focus();
+    return;
+  }
+
+  previewCreatorName.textContent = name;
+
+  previewCreatorDescription.textContent =
+    creatorDescription.value.trim() || "No description added yet.";
+
+  previewPersonality.textContent =
+    creatorPersonality.value || "Not selected";
+
+  previewVoice.textContent =
+    creatorVoice.value || "Not selected";
+
+  previewAccent.textContent =
+    creatorAccent.value || "Not selected";
+
+  const creatorProfile = {
+    name: name,
+    description: creatorDescription.value.trim(),
+    personality: creatorPersonality.value,
+    speakingStyle: creatorVoice.value,
+    accent: creatorAccent.value
+  };
+
+  try {
+    localStorage.setItem(
+      "studiobruhCreatorProfile",
+      JSON.stringify(creatorProfile)
+    );
+
+    creatorStatus.textContent = "PROFILE SAVED ✓";
+
+    alert("Your creator profile has been saved!");
+  } catch (error) {
+    creatorStatus.textContent = "PREVIEW UPDATED";
+    alert("Preview updated, but saving is unavailable in this browser.");
+  }
+});
+
 console.log("STUDIOBRUH loaded successfully!");
