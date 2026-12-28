@@ -329,6 +329,9 @@ const previewPromotionStyle = document.getElementById("previewPromotionStyle");
 const productImagePreview = document.getElementById("productImagePreview");
 const productStatus = document.getElementById("productStatus");
 
+const productLibraryList = document.getElementById("productLibraryList");
+const newProduct = document.getElementById("newProduct");
+
 // Preview uploaded product image
 productImage.addEventListener("change", function () {
   const file = this.files[0];
