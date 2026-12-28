@@ -301,4 +301,224 @@ function loadProductProfile() {
 
 loadProductProfile();
 
+// VIDEO STUDIO FUNCTIONALITY
+
+const videoCreator = document.getElementById("videoCreator");
+const videoProduct = document.getElementById("videoProduct");
+const videoFormat = document.getElementById("videoFormat");
+const videoDuration = document.getElementById("videoDuration");
+const videoConcept = document.getElementById("videoConcept");
+const videoTone = document.getElementById("videoTone");
+const videoScript = document.getElementById("videoScript");
+
+const prepareVideoButton = document.getElementById("prepareVideo");
+
+const previewVideoTitle = document.getElementById("previewVideoTitle");
+const previewVideoCreator = document.getElementById("previewVideoCreator");
+const previewVideoProduct = document.getElementById("previewVideoProduct");
+const previewVideoFormat = document.getElementById("previewVideoFormat");
+const previewVideoDuration = document.getElementById("previewVideoDuration");
+const previewVideoTone = document.getElementById("previewVideoTone");
+const videoStatus = document.getElementById("videoStatus");
+
+// LOAD SAVED CREATOR AND PRODUCT
+
+let savedCreator = null;
+let savedProduct = null;
+
+function loadVideoOptions() {
+  try {
+    savedCreator = JSON.parse(
+      localStorage.getItem("studiobruhCreatorProfile")
+    );
+
+    savedProduct = JSON.parse(
+      localStorage.getItem("studiobruhProductProfile")
+    );
+
+    if (savedCreator && savedCreator.name) {
+      videoCreator.innerHTML = "";
+      const creatorOption = document.createElement("option");
+      creatorOption.value = "saved-creator";
+      creatorOption.textContent = savedCreator.name;
+      videoCreator.appendChild(creatorOption);
+    }
+
+    if (savedProduct && savedProduct.name) {
+      videoProduct.innerHTML = "";
+      const productOption = document.createElement("option");
+      productOption.value = "saved-product";
+      productOption.textContent = savedProduct.name;
+      videoProduct.appendChild(productOption);
+    }
+
+  } catch (error) {
+    console.error("Could not load video options:", error);
+  }
+}
+
+loadVideoOptions();
+
+// PREPARE VIDEO SCRIPT
+
+prepareVideoButton.addEventListener("click", function () {
+
+  if (!savedCreator || !savedCreator.name) {
+    alert("Please save a creator profile in Creator Studio first.");
+    return;
+  }
+
+  if (!savedProduct || !savedProduct.name) {
+    alert("Please save a product campaign in Product Studio first.");
+    return;
+  }
+
+  const concept = videoConcept.value.trim();
+
+  if (!concept) {
+    alert("Please describe the video concept first.");
+    videoConcept.focus();
+    return;
+  }
+
+  const creatorName = savedCreator.name;
+  const productName = savedProduct.name;
+  const brandName = savedProduct.brand || "";
+
+  const description =
+    savedProduct.description || "No product description provided.";
+
+  const sellingPoints =
+    savedProduct.benefits || "No selling points provided.";
+
+  const personality =
+    savedCreator.personality || "Natural and friendly";
+
+  const speakingStyle =
+    savedCreator.speakingStyle || "Conversational";
+
+  const tone = videoTone.value;
+
+  const script = `VIDEO SCRIPT DRAFT
+
+VIDEO CONCEPT
+${concept}
+
+CREATOR
+${creatorName}
+
+PERSONALITY
+${personality}
+
+SPEAKING STYLE
+${speakingStyle}
+
+PRODUCT
+${productName}
+
+BRAND
+${brandName || "Not specified"}
+
+SCENE 1 — THE HOOK
+${creatorName} opens with an engaging introduction that captures the viewer's attention.
+
+Suggested opening:
+"Okay, let me show you something interesting!"
+
+SCENE 2 — PRODUCT INTRODUCTION
+${creatorName} introduces ${productName} and explains what it is.
+
+Product description:
+${description}
+
+SCENE 3 — KEY SELLING POINTS
+The creator presents the following product information in a clear, natural way:
+
+${sellingPoints}
+
+SCENE 4 — CALL TO ACTION
+The creator invites viewers to learn more about the product.
+
+Suggested line:
+"If this sounds interesting to you, check out the product details!"
+
+VIDEO SETTINGS
+Format: ${videoFormat.value}
+Duration: ${videoDuration.value}
+Mood: ${tone}
+
+IMPORTANT:
+Review all product statements before publishing. Only use claims that are accurate and supported by reliable product information.
+
+This is a script draft, not a generated video.`;
+
+  videoScript.value = script;
+
+  previewVideoTitle.textContent = productName + " Video";
+  previewVideoCreator.textContent = creatorName;
+  previewVideoProduct.textContent = productName;
+  previewVideoFormat.textContent = videoFormat.value;
+  previewVideoDuration.textContent = videoDuration.value;
+  previewVideoTone.textContent = tone;
+
+  const videoProject = {
+    creator: creatorName,
+    product: productName,
+    format: videoFormat.value,
+    duration: videoDuration.value,
+    concept: concept,
+    tone: tone,
+    script: script
+  };
+
+  try {
+    localStorage.setItem(
+      "studiobruhVideoProject",
+      JSON.stringify(videoProject)
+    );
+
+    videoStatus.textContent = "SCRIPT PREPARED ✓";
+    alert("Your video script draft is ready!");
+  } catch (error) {
+    videoStatus.textContent = "SCRIPT PREPARED";
+    alert("Your script is ready, but saving is unavailable.");
+  }
+
+});
+
+// RESTORE PREVIOUS VIDEO PROJECT
+
+function loadVideoProject() {
+  try {
+    const savedVideo = localStorage.getItem("studiobruhVideoProject");
+
+    if (!savedVideo) return;
+
+    const project = JSON.parse(savedVideo);
+
+    videoConcept.value = project.concept || "";
+    videoScript.value = project.script || "";
+
+    previewVideoTitle.textContent =
+      project.product ? project.product + " Video" : "Your Video Project";
+
+    previewVideoCreator.textContent = project.creator || "Not selected";
+    previewVideoProduct.textContent = project.product || "Not selected";
+    previewVideoFormat.textContent = project.format || "Not selected";
+    previewVideoDuration.textContent = project.duration || "Not selected";
+    previewVideoTone.textContent = project.tone || "Not selected";
+
+    if (project.format) videoFormat.value = project.format;
+    if (project.duration) videoDuration.value = project.duration;
+    if (project.tone) videoTone.value = project.tone;
+
+    videoStatus.textContent = "PROJECT RESTORED ✓";
+
+  } catch (error) {
+    console.error("Could not restore video project:", error);
+  }
+}
+
+loadVideoProject();
+
 console.log("STUDIOBRUH loaded successfully!");
