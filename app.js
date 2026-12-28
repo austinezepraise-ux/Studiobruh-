@@ -103,7 +103,113 @@ creatorReference.addEventListener("change", function () {
   reader.readAsDataURL(file);
 });
 
-// Save creator profile and update preview
+
+// CREATOR LIBRARY SYSTEM
+
+let editingCreatorId = null;
+
+// Get all saved creators
+function getSavedCreators() {
+  try {
+    let creators = JSON.parse(
+      localStorage.getItem("studiobruhCreators")
+    );
+
+    if (!Array.isArray(creators)) {
+      creators = [];
+
+      // Migrate the previously saved single creator
+      const oldCreator = localStorage.getItem(
+        "studiobruhCreatorProfile"
+      );
+
+      if (oldCreator) {
+        const profile = JSON.parse(oldCreator);
+
+        if (profile && profile.name) {
+          profile.id = "creator-" + Date.now();
+          creators.push(profile);
+
+          localStorage.setItem(
+            "studiobruhCreators",
+            JSON.stringify(creators)
+          );
+        }
+      }
+    }
+
+    return creators;
+
+  } catch (error) {
+    console.error("Could not load creators:", error);
+    return [];
+  }
+}
+
+// Display all saved creators
+function renderCreatorLibrary() {
+  const creators = getSavedCreators();
+
+  creatorLibraryList.innerHTML = "";
+
+  if (creators.length === 0) {
+    creatorLibraryList.innerHTML =
+      '<p class="library-empty">No saved creators yet.</p>';
+    return;
+  }
+
+  creators.forEach(function (creator) {
+    const card = document.createElement("div");
+    card.className = "library-card";
+
+    const name = document.createElement("h4");
+    name.textContent = creator.name;
+
+    const personality = document.createElement("p");
+    personality.textContent =
+      creator.personality || "Personality not specified";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "primary-button";
+    editButton.textContent = "OPEN CREATOR";
+
+    editButton.addEventListener("click", function () {
+      editingCreatorId = creator.id;
+
+      creatorName.value = creator.name || "";
+      creatorDescription.value = creator.description || "";
+      creatorPersonality.value = creator.personality || "";
+      creatorVoice.value = creator.speakingStyle || "";
+      creatorAccent.value = creator.accent || "";
+
+      previewCreatorName.textContent =
+        creator.name || "Your Creator";
+
+      previewCreatorDescription.textContent =
+        creator.description || "No description added yet.";
+
+      previewPersonality.textContent =
+        creator.personality || "Not selected";
+
+      previewVoice.textContent =
+        creator.speakingStyle || "Not selected";
+
+      previewAccent.textContent =
+        creator.accent || "Not selected";
+
+      creatorStatus.textContent = "EDITING CREATOR";
+    });
+
+    card.appendChild(name);
+    card.appendChild(personality);
+    card.appendChild(editButton);
+
+    creatorLibraryList.appendChild(card);
+  });
+}
+
+// Save a creator without overwriting other creators
 saveCreatorButton.addEventListener("click", function () {
   const name = creatorName.value.trim();
 
@@ -113,21 +219,10 @@ saveCreatorButton.addEventListener("click", function () {
     return;
   }
 
-  previewCreatorName.textContent = name;
-
-  previewCreatorDescription.textContent =
-    creatorDescription.value.trim() || "No description added yet.";
-
-  previewPersonality.textContent =
-    creatorPersonality.value || "Not selected";
-
-  previewVoice.textContent =
-    creatorVoice.value || "Not selected";
-
-  previewAccent.textContent =
-    creatorAccent.value || "Not selected";
+  const creators = getSavedCreators();
 
   const creatorProfile = {
+    id: editingCreatorId || "creator-" + Date.now(),
     name: name,
     description: creatorDescription.value.trim(),
     personality: creatorPersonality.value,
@@ -135,52 +230,80 @@ saveCreatorButton.addEventListener("click", function () {
     accent: creatorAccent.value
   };
 
+  const existingIndex = creators.findIndex(
+    creator => creator.id === creatorProfile.id
+  );
+
+  if (existingIndex >= 0) {
+    creators[existingIndex] = creatorProfile;
+  } else {
+    creators.push(creatorProfile);
+  }
+
   try {
     localStorage.setItem(
-      "studiobruhCreatorProfile",
-      JSON.stringify(creatorProfile)
+      "studiobruhCreators",
+      JSON.stringify(creators)
     );
+
+    previewCreatorName.textContent = name;
+
+    previewCreatorDescription.textContent =
+      creatorProfile.description || "No description added yet.";
+
+    previewPersonality.textContent =
+      creatorProfile.personality || "Not selected";
+
+    previewVoice.textContent =
+      creatorProfile.speakingStyle || "Not selected";
+
+    previewAccent.textContent =
+      creatorProfile.accent || "Not selected";
 
     creatorStatus.textContent = "PROFILE SAVED ✓";
 
-    alert("Your creator profile has been saved!");
+    editingCreatorId = creatorProfile.id;
+
+    renderCreatorLibrary();
+
+    alert("Creator saved successfully!");
+
   } catch (error) {
-    creatorStatus.textContent = "PREVIEW UPDATED";
-    alert("Preview updated, but saving is unavailable in this browser.");
+    console.error("Could not save creator:", error);
+    alert("Could not save creator. Please try again.");
   }
 });
 
-// LOAD PREVIOUSLY SAVED CREATOR PROFILE
+// Create a fresh creator
+newCreator.addEventListener("click", function () {
+  editingCreatorId = null;
 
-function loadCreatorProfile() {
-  try {
-    const savedProfile = localStorage.getItem("studiobruhCreatorProfile");
+  creatorName.value = "";
+  creatorDescription.value = "";
+  creatorPersonality.value = "";
+  creatorVoice.value = "";
+  creatorAccent.value = "";
+  creatorReference.value = "";
 
-    if (!savedProfile) return;
+  creatorImagePreview.innerHTML =
+    "<span>✦</span><p>Your creator image will appear here.</p>";
 
-    const profile = JSON.parse(savedProfile);
+  previewCreatorName.textContent = "Your Creator";
+  previewCreatorDescription.textContent =
+    "Your creator's description will appear here.";
 
-    creatorName.value = profile.name || "";
-    creatorDescription.value = profile.description || "";
-    creatorPersonality.value = profile.personality || "";
-    creatorVoice.value = profile.speakingStyle || "";
-    creatorAccent.value = profile.accent || "";
+  previewPersonality.textContent = "Not selected";
+  previewVoice.textContent = "Not selected";
+  previewAccent.textContent = "Not selected";
 
-    previewCreatorName.textContent = profile.name || "Your Creator";
-    previewCreatorDescription.textContent =
-      profile.description || "No description added yet.";
+  creatorStatus.textContent = "NEW CREATOR";
 
-    previewPersonality.textContent = profile.personality || "Not selected";
-    previewVoice.textContent = profile.speakingStyle || "Not selected";
-    previewAccent.textContent = profile.accent || "Not selected";
+  creatorName.focus();
+});
 
-    creatorStatus.textContent = "PROFILE LOADED ✓";
-  } catch (error) {
-    console.error("Could not load creator profile:", error);
-  }
-}
+// Restore the creator library
+renderCreatorLibrary();
 
-loadCreatorProfile();
 
 // PRODUCT STUDIO FUNCTIONALITY
 
