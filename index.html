@@ -190,17 +190,94 @@
 </section>
 
 
-      <section class="screen" id="productScreen">
-        <p class="eyebrow">02 / PRODUCT PRESENTATION</p>
-        <h2>Product Studio</h2>
-        <p class="page-description">Prepare the products your creators will promote.</p>
-        <div class="workspace-card">
-          <div class="empty-icon">▣</div>
-          <h3>Your product workspace</h3>
-          <p>We'll add product images, descriptions and promotional scenes here.</p>
-          <span class="coming-soon">PRODUCT TOOLS COMING NEXT</span>
-        </div>
-      </section>
+      
+<section class="screen" id="productScreen">
+  <p class="eyebrow">02 / PRODUCT PRESENTATION</p>
+  <h2>Product Studio</h2>
+  <p class="page-description">
+    Prepare products for your AI creators to promote.
+  </p>
+
+  <div class="creator-layout">
+
+    <div class="workspace-card creator-form">
+      <h3>▣ Create a product campaign</h3>
+      <p>Tell us about the product you want to promote.</p>
+
+      <label for="productName">Product name</label>
+      <input type="text" id="productName" placeholder="e.g. Medicube TXA Niacinamide Serum">
+
+      <label for="productBrand">Brand name</label>
+      <input type="text" id="productBrand" placeholder="Enter brand name">
+
+      <label for="productCategory">Product category</label>
+      <select id="productCategory">
+        <option value="">Choose a category</option>
+        <option>Skincare</option>
+        <option>Beauty and makeup</option>
+        <option>Fashion</option>
+        <option>Technology</option>
+        <option>Food and beverage</option>
+        <option>Home and lifestyle</option>
+        <option>Other</option>
+      </select>
+
+      <label for="productDescription">Product description</label>
+      <textarea id="productDescription" placeholder="Describe the product and what makes it interesting..."></textarea>
+
+      <label for="productBenefits">Key selling points</label>
+      <textarea id="productBenefits" placeholder="Add the main features or benefits you want to highlight..."></textarea>
+
+      <label for="promotionStyle">Promotion style</label>
+      <select id="promotionStyle">
+        <option value="">Choose a promotional style</option>
+        <option>UGC product review</option>
+        <option>Unboxing video</option>
+        <option>Product demonstration</option>
+        <option>Problem and solution</option>
+        <option>Storytelling advertisement</option>
+        <option>Luxury product advertisement</option>
+      </select>
+
+      <label for="productImage">Upload product image</label>
+      <input type="file" id="productImage" accept="image/*">
+
+      <button class="primary-button" id="saveProduct">
+        SAVE PRODUCT CAMPAIGN ✦
+      </button>
+    </div>
+
+    <div class="workspace-card creator-preview">
+      <p class="eyebrow">PRODUCT CAMPAIGN PREVIEW</p>
+
+      <div class="creator-image-preview" id="productImagePreview">
+        <span>▣</span>
+        <p>Your product image will appear here.</p>
+      </div>
+
+      <h3 id="previewProductName">Your Product</h3>
+      <p id="previewProductBrand">Brand name will appear here.</p>
+
+      <div class="preview-details">
+        <p><strong>Category:</strong> <span id="previewProductCategory">Not selected</span></p>
+
+        <p><strong>Description:</strong></p>
+        <p id="previewProductDescription">No description added yet.</p>
+
+        <p><strong>Selling points:</strong></p>
+        <p id="previewProductBenefits">No selling points added yet.</p>
+
+        <p><strong>Promotion style:</strong> <span id="previewPromotionStyle">Not selected</span></p>
+      </div>
+
+      <span class="coming-soon" id="productStatus">
+        CAMPAIGN NOT SAVED
+      </span>
+    </div>
+
+  </div>
+</section>
+
 
       <section class="screen" id="videoScreen">
         <p class="eyebrow">03 / VIDEO PRODUCTION</p>
