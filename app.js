@@ -77,6 +77,9 @@ const previewAccent = document.getElementById("previewAccent");
 const creatorImagePreview = document.getElementById("creatorImagePreview");
 const creatorStatus = document.getElementById("creatorStatus");
 
+const creatorLibraryList = document.getElementById("creatorLibraryList");
+const newCreator = document.getElementById("newCreator");
+
 // Update preview when an image is selected
 creatorReference.addEventListener("change", function () {
   const file = this.files[0];
