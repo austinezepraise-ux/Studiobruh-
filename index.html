@@ -279,17 +279,91 @@
 </section>
 
 
-      <section class="screen" id="videoScreen">
-        <p class="eyebrow">03 / VIDEO PRODUCTION</p>
-        <h2>Video Studio</h2>
-        <p class="page-description">Bring your scenes together.</p>
-        <div class="workspace-card">
-          <div class="empty-icon">▷</div>
-          <h3>Your video workspace</h3>
-          <p>We'll add scene sequencing, audio, captions and transitions here.</p>
-          <span class="coming-soon">VIDEO TOOLS COMING NEXT</span>
-        </div>
-      </section>
+      
+<section class="screen" id="videoScreen">
+  <p class="eyebrow">03 / VIDEO PRODUCTION</p>
+  <h2>Video Studio</h2>
+  <p class="page-description">
+    Turn your creator and product into a video concept.
+  </p>
+
+  <div class="creator-layout">
+
+    <div class="workspace-card creator-form">
+      <h3>🎬 Create a video project</h3>
+      <p>Set up the video you want to produce.</p>
+
+      <label for="videoCreator">Select your AI creator</label>
+      <select id="videoCreator">
+        <option value="">Choose a saved creator</option>
+      </select>
+
+      <label for="videoProduct">Select your product</label>
+      <select id="videoProduct">
+        <option value="">Choose a saved product</option>
+      </select>
+
+      <label for="videoFormat">Video format</label>
+      <select id="videoFormat">
+        <option value="Vertical 9:16">Vertical 9:16 (TikTok/Reels)</option>
+        <option value="Horizontal 16:9">Horizontal 16:9 (YouTube)</option>
+        <option value="Square 1:1">Square 1:1</option>
+      </select>
+
+      <label for="videoDuration">Video duration</label>
+      <select id="videoDuration">
+        <option value="15 seconds">15 seconds</option>
+        <option value="30 seconds">30 seconds</option>
+        <option value="45 seconds">45 seconds</option>
+        <option value="60 seconds">60 seconds</option>
+      </select>
+
+      <label for="videoConcept">Describe your video concept</label>
+      <textarea id="videoConcept" placeholder="Example: A cheerful creator introduces a skincare serum and explains its key features in a natural, engaging way."></textarea>
+
+      <label for="videoTone">Video mood</label>
+      <select id="videoTone">
+        <option>Friendly and conversational</option>
+        <option>Energetic and playful</option>
+        <option>Luxury and sophisticated</option>
+        <option>Educational and informative</option>
+        <option>Funny and entertaining</option>
+      </select>
+
+      <button class="primary-button" id="prepareVideo">
+        PREPARE VIDEO SCRIPT ✦
+      </button>
+    </div>
+
+    <div class="workspace-card creator-preview">
+      <p class="eyebrow">VIDEO PROJECT PREVIEW</p>
+
+      <div class="creator-image-preview" id="videoProjectPreview">
+        <span>▷</span>
+        <p>Your video project will appear here.</p>
+      </div>
+
+      <h3 id="previewVideoTitle">Your Video Project</h3>
+
+      <div class="preview-details">
+        <p><strong>Creator:</strong> <span id="previewVideoCreator">Not selected</span></p>
+        <p><strong>Product:</strong> <span id="previewVideoProduct">Not selected</span></p>
+        <p><strong>Format:</strong> <span id="previewVideoFormat">Not selected</span></p>
+        <p><strong>Duration:</strong> <span id="previewVideoDuration">Not selected</span></p>
+        <p><strong>Mood:</strong> <span id="previewVideoTone">Not selected</span></p>
+      </div>
+
+      <label for="videoScript">Video script draft</label>
+      <textarea id="videoScript" placeholder="Your prepared script will appear here..." rows="9"></textarea>
+
+      <span class="coming-soon" id="videoStatus">
+        PROJECT NOT PREPARED
+      </span>
+    </div>
+
+  </div>
+</section>
+
 
       <section class="screen" id="exportScreen">
         <p class="eyebrow">04 / FINAL PRODUCTION</p>
