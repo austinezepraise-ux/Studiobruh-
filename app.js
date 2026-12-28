@@ -355,7 +355,108 @@ productImage.addEventListener("change", function () {
   reader.readAsDataURL(file);
 });
 
-// Save product campaign
+
+// PRODUCT LIBRARY SYSTEM
+
+let editingProductId = null;
+
+// Get all saved products
+function getSavedProducts() {
+  try {
+    let products = JSON.parse(
+      localStorage.getItem("studiobruhProducts")
+    );
+
+    if (!Array.isArray(products)) {
+      products = [];
+
+      // Migrate the previously saved product
+      const oldProduct = localStorage.getItem(
+        "studiobruhProductProfile"
+      );
+
+      if (oldProduct) {
+        const profile = JSON.parse(oldProduct);
+
+        if (profile && profile.name) {
+          profile.id = "product-" + Date.now();
+          products.push(profile);
+
+          localStorage.setItem(
+            "studiobruhProducts",
+            JSON.stringify(products)
+          );
+        }
+      }
+    }
+
+    return products;
+
+  } catch (error) {
+    console.error("Could not load products:", error);
+    return [];
+  }
+}
+
+// Display saved products
+function renderProductLibrary() {
+  const products = getSavedProducts();
+
+  productLibraryList.innerHTML = "";
+
+  if (products.length === 0) {
+    productLibraryList.innerHTML =
+      '<p class="library-empty">No saved products yet.</p>';
+    return;
+  }
+
+  products.forEach(function (product) {
+    const card = document.createElement("div");
+    card.className = "library-card";
+
+    const name = document.createElement("h4");
+    name.textContent = product.name;
+
+    const brand = document.createElement("p");
+    brand.textContent = product.brand || "No brand specified";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "primary-button";
+    editButton.textContent = "OPEN PRODUCT";
+
+    editButton.addEventListener("click", function () {
+      editingProductId = product.id;
+
+      productName.value = product.name || "";
+      productBrand.value = product.brand || "";
+      productCategory.value = product.category || "";
+      productDescription.value = product.description || "";
+      productBenefits.value = product.benefits || "";
+      promotionStyle.value = product.promotion || "";
+
+      previewProductName.textContent = product.name || "Your Product";
+      previewProductBrand.textContent = product.brand || "No brand added";
+      previewProductCategory.textContent = product.category || "Not selected";
+      previewProductDescription.textContent =
+        product.description || "No description added yet.";
+      previewProductBenefits.textContent =
+        product.benefits || "No selling points added yet.";
+      previewPromotionStyle.textContent =
+        product.promotion || "Not selected";
+
+      productStatus.textContent = "EDITING PRODUCT";
+    });
+
+    card.appendChild(name);
+    card.appendChild(brand);
+    card.appendChild(editButton);
+
+    productLibraryList.appendChild(card);
+  });
+}
+
+// Save product without overwriting other products
 saveProductButton.addEventListener("click", function () {
   const name = productName.value.trim();
 
@@ -365,7 +466,10 @@ saveProductButton.addEventListener("click", function () {
     return;
   }
 
+  const products = getSavedProducts();
+
   const productProfile = {
+    id: editingProductId || "product-" + Date.now(),
     name: name,
     brand: productBrand.value.trim(),
     category: productCategory.value,
@@ -374,50 +478,84 @@ saveProductButton.addEventListener("click", function () {
     promotion: promotionStyle.value
   };
 
-  previewProductName.textContent = name;
-  previewProductBrand.textContent = productProfile.brand || "No brand added";
-  previewProductCategory.textContent = productProfile.category || "Not selected";
-  previewProductDescription.textContent = productProfile.description || "No description added yet.";
-  previewProductBenefits.textContent = productProfile.benefits || "No selling points added yet.";
-  previewPromotionStyle.textContent = productProfile.promotion || "Not selected";
+  const existingIndex = products.findIndex(
+    product => product.id === productProfile.id
+  );
+
+  if (existingIndex >= 0) {
+    products[existingIndex] = productProfile;
+  } else {
+    products.push(productProfile);
+  }
 
   try {
+    localStorage.setItem(
+      "studiobruhProducts",
+      JSON.stringify(products)
+    );
+
+    // Keep the current product available to older Video Studio code
     localStorage.setItem(
       "studiobruhProductProfile",
       JSON.stringify(productProfile)
     );
 
+    previewProductName.textContent = name;
+    previewProductBrand.textContent =
+      productProfile.brand || "No brand added";
+    previewProductCategory.textContent =
+      productProfile.category || "Not selected";
+    previewProductDescription.textContent =
+      productProfile.description || "No description added yet.";
+    previewProductBenefits.textContent =
+      productProfile.benefits || "No selling points added yet.";
+    previewPromotionStyle.textContent =
+      productProfile.promotion || "Not selected";
+
+    editingProductId = productProfile.id;
+
     productStatus.textContent = "CAMPAIGN SAVED ✓";
 
-    alert("Your product campaign has been saved!");
+    renderProductLibrary();
+
+    alert("Product campaign saved successfully!");
+
   } catch (error) {
-    productStatus.textContent = "PREVIEW UPDATED";
-    alert("Preview updated, but saving is unavailable.");
+    console.error("Could not save product:", error);
+    alert("Could not save the product. Please try again.");
   }
 });
 
-// Restore saved product campaign
-function loadProductProfile() {
-  try {
-    const savedProduct = localStorage.getItem("studiobruhProductProfile");
+// Create a new product
+newProduct.addEventListener("click", function () {
+  editingProductId = null;
 
-    if (!savedProduct) return;
+  productName.value = "";
+  productBrand.value = "";
+  productCategory.value = "";
+  productDescription.value = "";
+  productBenefits.value = "";
+  promotionStyle.value = "";
+  productImage.value = "";
 
-    const product = JSON.parse(savedProduct);
+  productImagePreview.innerHTML =
+    "<span>▣</span><p>Your product image will appear here.</p>";
 
-    productName.value = product.name || "";
-    productBrand.value = product.brand || "";
-    productCategory.value = product.category || "";
-    productDescription.value = product.description || "";
-    productBenefits.value = product.benefits || "";
-    promotionStyle.value = product.promotion || "";
+  previewProductName.textContent = "Your Product";
+  previewProductBrand.textContent = "Brand name will appear here.";
+  previewProductCategory.textContent = "Not selected";
+  previewProductDescription.textContent = "No description added yet.";
+  previewProductBenefits.textContent = "No selling points added yet.";
+  previewPromotionStyle.textContent = "Not selected";
 
-    previewProductName.textContent = product.name || "Your Product";
-    previewProductBrand.textContent = product.brand || "No brand added";
-    previewProductCategory.textContent = product.category || "Not selected";
-    previewProductDescription.textContent = product.description || "No description added yet.";
-    previewProductBenefits.textContent = product.benefits || "No selling points added yet.";
-    previewPromotionStyle.textContent = product.promotion || "Not selected";
+  productStatus.textContent = "NEW PRODUCT";
+
+  productName.focus();
+});
+
+// Restore product library
+renderProductLibrary();
+
 
     productStatus.textContent = "CAMPAIGN LOADED ✓";
   } catch (error) {
