@@ -182,4 +182,123 @@ function loadCreatorProfile() {
 
 loadCreatorProfile();
 
+// PRODUCT STUDIO FUNCTIONALITY
+
+const productName = document.getElementById("productName");
+const productBrand = document.getElementById("productBrand");
+const productCategory = document.getElementById("productCategory");
+const productDescription = document.getElementById("productDescription");
+const productBenefits = document.getElementById("productBenefits");
+const promotionStyle = document.getElementById("promotionStyle");
+const productImage = document.getElementById("productImage");
+
+const saveProductButton = document.getElementById("saveProduct");
+
+const previewProductName = document.getElementById("previewProductName");
+const previewProductBrand = document.getElementById("previewProductBrand");
+const previewProductCategory = document.getElementById("previewProductCategory");
+const previewProductDescription = document.getElementById("previewProductDescription");
+const previewProductBenefits = document.getElementById("previewProductBenefits");
+const previewPromotionStyle = document.getElementById("previewPromotionStyle");
+const productImagePreview = document.getElementById("productImagePreview");
+const productStatus = document.getElementById("productStatus");
+
+// Preview uploaded product image
+productImage.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function (event) {
+    productImagePreview.innerHTML = "";
+
+    const image = document.createElement("img");
+    image.src = event.target.result;
+    image.alt = "Product preview";
+
+    productImagePreview.appendChild(image);
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// Save product campaign
+saveProductButton.addEventListener("click", function () {
+  const name = productName.value.trim();
+
+  if (!name) {
+    alert("Please enter the product name.");
+    productName.focus();
+    return;
+  }
+
+  const productProfile = {
+    name: name,
+    brand: productBrand.value.trim(),
+    category: productCategory.value,
+    description: productDescription.value.trim(),
+    benefits: productBenefits.value.trim(),
+    promotion: promotionStyle.value
+  };
+
+  previewProductName.textContent = name;
+  previewProductBrand.textContent = productProfile.brand || "No brand added";
+  previewProductCategory.textContent = productProfile.category || "Not selected";
+  previewProductDescription.textContent = productProfile.description || "No description added yet.";
+  previewProductBenefits.textContent = productProfile.benefits || "No selling points added yet.";
+  previewPromotionStyle.textContent = productProfile.promotion || "Not selected";
+
+  try {
+    localStorage.setItem(
+      "studiobruhProductProfile",
+      JSON.stringify(productProfile)
+    );
+
+    productStatus.textContent = "CAMPAIGN SAVED ✓";
+
+    alert("Your product campaign has been saved!");
+  } catch (error) {
+    productStatus.textContent = "PREVIEW UPDATED";
+    alert("Preview updated, but saving is unavailable.");
+  }
+});
+
+// Restore saved product campaign
+function loadProductProfile() {
+  try {
+    const savedProduct = localStorage.getItem("studiobruhProductProfile");
+
+    if (!savedProduct) return;
+
+    const product = JSON.parse(savedProduct);
+
+    productName.value = product.name || "";
+    productBrand.value = product.brand || "";
+    productCategory.value = product.category || "";
+    productDescription.value = product.description || "";
+    productBenefits.value = product.benefits || "";
+    promotionStyle.value = product.promotion || "";
+
+    previewProductName.textContent = product.name || "Your Product";
+    previewProductBrand.textContent = product.brand || "No brand added";
+    previewProductCategory.textContent = product.category || "Not selected";
+    previewProductDescription.textContent = product.description || "No description added yet.";
+    previewProductBenefits.textContent = product.benefits || "No selling points added yet.";
+    previewPromotionStyle.textContent = product.promotion || "Not selected";
+
+    productStatus.textContent = "CAMPAIGN LOADED ✓";
+  } catch (error) {
+    console.error("Could not load product campaign:", error);
+  }
+}
+
+loadProductProfile();
+
 console.log("STUDIOBRUH loaded successfully!");
