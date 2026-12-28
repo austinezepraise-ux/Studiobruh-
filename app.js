@@ -581,43 +581,76 @@ const previewVideoDuration = document.getElementById("previewVideoDuration");
 const previewVideoTone = document.getElementById("previewVideoTone");
 const videoStatus = document.getElementById("videoStatus");
 
-// LOAD SAVED CREATOR AND PRODUCT
+
+// LOAD ALL SAVED CREATORS AND PRODUCTS
 
 let savedCreator = null;
 let savedProduct = null;
 
 function loadVideoOptions() {
   try {
-    savedCreator = JSON.parse(
-      localStorage.getItem("studiobruhCreatorProfile")
-    );
+    const creators = getSavedCreators();
+    const products = getSavedProducts();
 
-    savedProduct = JSON.parse(
-      localStorage.getItem("studiobruhProductProfile")
-    );
+    // Load creator options
+    videoCreator.innerHTML = "";
 
-    if (savedCreator && savedCreator.name) {
-      videoCreator.innerHTML = "";
-      const creatorOption = document.createElement("option");
-      creatorOption.value = "saved-creator";
-      creatorOption.textContent = savedCreator.name;
-      videoCreator.appendChild(creatorOption);
-    }
+    const creatorPlaceholder = document.createElement("option");
+    creatorPlaceholder.value = "";
+    creatorPlaceholder.textContent = "Choose a saved creator";
+    videoCreator.appendChild(creatorPlaceholder);
 
-    if (savedProduct && savedProduct.name) {
-      videoProduct.innerHTML = "";
-      const productOption = document.createElement("option");
-      productOption.value = "saved-product";
-      productOption.textContent = savedProduct.name;
-      videoProduct.appendChild(productOption);
-    }
+    creators.forEach(function (creator) {
+      const option = document.createElement("option");
+      option.value = creator.id;
+      option.textContent = creator.name;
+      videoCreator.appendChild(option);
+    });
+
+    // Load product options
+    videoProduct.innerHTML = "";
+
+    const productPlaceholder = document.createElement("option");
+    productPlaceholder.value = "";
+    productPlaceholder.textContent = "Choose a saved product";
+    videoProduct.appendChild(productPlaceholder);
+
+    products.forEach(function (product) {
+      const option = document.createElement("option");
+      option.value = product.id;
+      option.textContent = product.name;
+      videoProduct.appendChild(option);
+    });
+
+    savedCreator = null;
+    savedProduct = null;
 
   } catch (error) {
     console.error("Could not load video options:", error);
   }
 }
 
+// Update selected creator
+videoCreator.addEventListener("change", function () {
+  const creators = getSavedCreators();
+
+  savedCreator = creators.find(
+    creator => String(creator.id) === this.value
+  ) || null;
+});
+
+// Update selected product
+videoProduct.addEventListener("change", function () {
+  const products = getSavedProducts();
+
+  savedProduct = products.find(
+    product => String(product.id) === this.value
+  ) || null;
+});
+
 loadVideoOptions();
+
+
 
 // PREPARE VIDEO SCRIPT
 
