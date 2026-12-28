@@ -1,1 +1,164 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b14">
+  <title>STUDIOBRUH | AI UGC Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-icon">S</span>
+        <span>STUDIO<span class="brand-accent">BRUH</span></span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-item active" data-screen="homeScreen">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-screen="creatorScreen">✦ <span>Creator Studio</span></button>
+        <button class="nav-item" data-screen="productScreen">▣ <span>Product Studio</span></button>
+        <button class="nav-item" data-screen="videoScreen">▷ <span>Video Studio</span></button>
+        <button class="nav-item" data-screen="exportScreen">⇧ <span>Export Studio</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span>Creative workspace</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="profile">SB</div>
+      </header>
+
+      <section class="screen active" id="homeScreen">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="hero-tag">✦ AI VIDEO CREATION</span>
+            <h2>Turn your ideas<br>into <span>content that sells.</span></h2>
+            <p>Create AI creators, showcase products and produce engaging UGC-style videos in one workspace.</p>
+            <button class="primary-button" data-go="creatorScreen">Start creating <span>→</span></button>
+          </div>
+          <div class="hero-art">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="hero-symbol">S</div>
+            <div class="floating-tag">YOUR AI STUDIO ✦</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKFLOW</p>
+            <h2>Creative tools</h2>
+          </div>
+          <span class="muted">01 — 04</span>
+        </div>
+
+        <div class="tool-grid">
+          <button class="tool-card" data-go="creatorScreen">
+            <span class="tool-icon purple">✦</span>
+            <h3>Creator Studio</h3>
+            <p>Create and manage your AI characters.</p>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="tool-card" data-go="productScreen">
+            <span class="tool-icon cyan">▣</span>
+            <h3>Product Studio</h3>
+            <p>Prepare products and promotional scenes.</p>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="tool-card" data-go="videoScreen">
+            <span class="tool-icon pink">▷</span>
+            <h3>Video Studio</h3>
+            <p>Arrange scenes, voiceovers and captions.</p>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="tool-card" data-go="exportScreen">
+            <span class="tool-icon orange">⇧</span>
+            <h3>Export Studio</h3>
+            <p>Prepare your finished video for sharing.</p>
+            <span class="card-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="notice">
+          <span>✦</span>
+          <div>
+            <strong>We're just getting started.</strong>
+            <p>Build your first creator project and bring your ideas to life.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="creatorScreen">
+        <p class="eyebrow">01 / CHARACTER DESIGN</p>
+        <h2>Creator Studio</h2>
+        <p class="page-description">Your virtual creators start here.</p>
+        <div class="workspace-card">
+          <div class="empty-icon">✦</div>
+          <h3>Your creator workspace</h3>
+          <p>We'll add character images, identity consistency and creator profiles here.</p>
+          <span class="coming-soon">CREATOR TOOLS COMING NEXT</span>
+        </div>
+      </section>
+
+      <section class="screen" id="productScreen">
+        <p class="eyebrow">02 / PRODUCT PRESENTATION</p>
+        <h2>Product Studio</h2>
+        <p class="page-description">Prepare the products your creators will promote.</p>
+        <div class="workspace-card">
+          <div class="empty-icon">▣</div>
+          <h3>Your product workspace</h3>
+          <p>We'll add product images, descriptions and promotional scenes here.</p>
+          <span class="coming-soon">PRODUCT TOOLS COMING NEXT</span>
+        </div>
+      </section>
+
+      <section class="screen" id="videoScreen">
+        <p class="eyebrow">03 / VIDEO PRODUCTION</p>
+        <h2>Video Studio</h2>
+        <p class="page-description">Bring your scenes together.</p>
+        <div class="workspace-card">
+          <div class="empty-icon">▷</div>
+          <h3>Your video workspace</h3>
+          <p>We'll add scene sequencing, audio, captions and transitions here.</p>
+          <span class="coming-soon">VIDEO TOOLS COMING NEXT</span>
+        </div>
+      </section>
+
+      <section class="screen" id="exportScreen">
+        <p class="eyebrow">04 / FINAL PRODUCTION</p>
+        <h2>Export Studio</h2>
+        <p class="page-description">Prepare your content for publishing.</p>
+        <div class="workspace-card">
+          <div class="empty-icon">⇧</div>
+          <h3>Your export workspace</h3>
+          <p>We'll build the final video assembly and MP4 export tools here.</p>
+          <span class="coming-soon">EXPORT TOOLS COMING NEXT</span>
+        </div>
+      </section>
+
+      <footer>STUDIOBRUH © 2026 · MADE FOR CREATORS</footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
