@@ -233,7 +233,7 @@ nav {
 }
 
 .hero h2 span {
-  background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+  background: linear-gradient(90deg, #c4b5fd, #a78bfa, #ecb5e8);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
