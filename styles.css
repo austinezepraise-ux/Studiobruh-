@@ -654,9 +654,10 @@ footer {
 
 .preview-details {
   margin: 20px 0;
-  padding: 16px;
-  border-radius: 14px;
-  background: rgba(167, 139, 250, 0.08);
+  padding: 18px;
+  border: 1px solid rgba(139,92,246,0.13);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(139,92,246,0.10), rgba(255,255,255,0.02));
 }
 
 .preview-details p {
