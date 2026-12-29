@@ -663,7 +663,8 @@ footer {
 .preview-details p {
   margin: 9px 0;
   font-size: 13px;
-  color: #c5bfd9;
+  line-height: 1.7;
+  color: #b8b1ca;
 }
 
 .preview-details strong {
