@@ -352,13 +352,14 @@ nav {
 .tool-card {
   text-align: left;
   position: relative;
-  min-height: 160px;
-  background: linear-gradient(145deg, #191929, #12121e);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 23px;
+  min-height: 170px;
+  background: linear-gradient(145deg, #20202c, #171720);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 25px;
   color: white;
-  transition: .25s;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
 }
 
 .tool-card:hover {
