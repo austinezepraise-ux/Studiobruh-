@@ -1,14 +1,14 @@
 
 :root {
-  --bg: #0b0b14;
-  --panel: #131321;
-  --panel-light: #1b1b2d;
-  --purple: #a78bfa;
-  --cyan: #67e8f9;
-  --pink: #f0abfc;
-  --text: #f5f3ff;
-  --muted: #9694ad;
-  --border: rgba(255,255,255,0.08);
+  --bg: #111116;
+  --panel: #191922;
+  --panel-light: #242432;
+  --purple: #8b5cf6;
+  --cyan: #a5b4fc;
+  --pink: #ecb5e8;
+  --text: #f7f5ff;
+  --muted: #a09cac;
+  --border: rgba(255,255,255,0.09);
 }
 
 * {
