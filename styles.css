@@ -696,7 +696,14 @@ footer {
     font-size: 32px;
     line-height: 1.15;
   }
-    .main-content {
+
+  .main-content {
     padding: 20px 14px;
-    }
+  }
+
+  .sidebar {
+    width: 180px;
+    min-width: 180px;
+    padding: 20px 10px;
+  }
 }
