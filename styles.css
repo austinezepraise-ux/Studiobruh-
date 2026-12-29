@@ -680,4 +680,7 @@ footer {
   .creator-layout {
     grid-template-columns: 1fr;
   }
+    .preview-details {
+    padding: 15px;
+    }
 }
