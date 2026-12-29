@@ -726,4 +726,9 @@ footer {
     width: 48px;
     padding: 14px 0;
   }
+    .brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    }
 }
