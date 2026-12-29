@@ -622,16 +622,18 @@ footer {
 
 .creator-image-preview {
   min-height: 260px;
-  border: 1px dashed rgba(167, 139, 250, 0.5);
-  border-radius: 18px;
-  background: #171525;
+  border: 1px solid rgba(139,92,246,0.25);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(139,92,246,0.15), transparent 65%),
+    #171720;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   overflow: hidden;
   text-align: center;
-  color: #aaa3c5;
+  color: #b8b1ca;
 }
 
 .creator-image-preview span {
