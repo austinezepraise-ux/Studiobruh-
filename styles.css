@@ -709,4 +709,21 @@ footer {
   padding: 18px 8px;
   align-items: center;
   }
+    .brand {
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .brand > span:last-child,
+  .nav-label,
+  .nav-item span,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    width: 48px;
+    padding: 14px 0;
+  }
 }
