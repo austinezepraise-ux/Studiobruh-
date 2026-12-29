@@ -601,7 +601,8 @@ footer {
 .creator-form input:focus,
 .creator-form textarea:focus,
 .creator-form select:focus {
-  border-color: #a78bfa;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139,92,246,0.13);
 }
 
 .creator-form textarea {
