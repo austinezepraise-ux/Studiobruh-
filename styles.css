@@ -364,8 +364,9 @@ nav {
 
 .tool-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(167,139,250,.5);
-  background: #1d1b31;
+  border-color: rgba(167,139,250,0.55);
+  background: linear-gradient(145deg, #29233b, #1b1926);
+  box-shadow: 0 14px 35px rgba(139,92,246,0.12);
 }
 
 .tool-icon {
