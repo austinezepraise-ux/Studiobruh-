@@ -704,8 +704,9 @@ footer {
     min-height: 100vh;
   }
   .sidebar {
-    width: 180px;
-    min-width: 180px;
-    padding: 20px 10px;
+  width: 68px;
+  min-width: 68px;
+  padding: 18px 8px;
+  align-items: center;
   }
 }
