@@ -667,7 +667,12 @@ footer {
 }
 
 .preview-details strong {
-  color: #fff;
+  display: block;
+  margin-bottom: 6px;
+  color: #c4b5fd;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 @media (max-width: 750px) {
