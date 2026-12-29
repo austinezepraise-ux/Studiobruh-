@@ -160,17 +160,19 @@ nav {
 }
 
 .profile {
-  width: 40px;
-  height: 40px;
+  width: 43px;
+  height: 43px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #a78bfa, #67e8f9);
-  color: #11111d;
-  font-weight: 800;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #c4b5fd, #8b5cf6 60%, #5b21b6);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
   font-size: 13px;
+  box-shadow: 0 5px 18px rgba(139,92,246,0.25);
 }
-
 .screen {
   display: none;
   animation: appear .35s ease;
