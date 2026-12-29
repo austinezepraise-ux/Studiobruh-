@@ -114,9 +114,10 @@ nav {
 
 .nav-item.active,
 .nav-item:hover {
-  background: linear-gradient(110deg, rgba(167,139,250,.15), rgba(103,232,249,.05));
-  color: white;
-  border-color: rgba(167,139,250,.2);
+  background: linear-gradient(110deg, rgba(139,92,246,0.20), rgba(196,181,253,0.06));
+  color: #ffffff;
+  border-color: rgba(139,92,246,0.32);
+  box-shadow: inset 3px 0 0 #8b5cf6;
 }
 
 .sidebar-bottom {
