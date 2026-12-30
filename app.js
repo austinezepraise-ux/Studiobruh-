@@ -27,12 +27,12 @@ function showScreen(screenId) {
   }
 
   const titles = {
-    homeScreen: "Dashboard",
-    creatorScreen: "Creator Studio",
-    productScreen: "Product Studio",
-    videoScreen: "Video Studio",
-    exportScreen: "Export Studio"
-  };
+  homeScreen: "Dashboard",
+  creatorScreen: "AI Presenter",
+  productScreen: "AI Ad Creator",
+  videoScreen: "AI Scene Creator",
+  exportScreen: "AI Video Editor"
+};
 
   const heading = document.querySelector(".topbar h1");
 
