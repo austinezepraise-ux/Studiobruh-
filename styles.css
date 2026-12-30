@@ -736,4 +736,7 @@ footer {
     padding: 18px;
     border-radius: 16px;
     }
+    .tool-grid {
+    gap: 12px;
+    }
 }
