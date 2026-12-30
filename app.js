@@ -701,7 +701,8 @@ prepareVideoButton.addEventListener("click", function () {
   const creatorName = savedCreator.name;
   const productName = savedProduct.name;
   const brandName = savedProduct.brand || "";
-
+const promotion = savedProduct.promotion || "Product introduction";
+const accent = savedCreator.accent || "Neutral English";
   const description =
     savedProduct.description || "No product description provided.";
 
