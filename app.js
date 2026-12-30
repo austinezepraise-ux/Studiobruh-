@@ -743,9 +743,10 @@ ${creatorName} opens with an engaging introduction that captures the viewer's at
 Suggested opening:
 "Okay, let me show you something interesting!"
 
-SCENE 2 — PRODUCT INTRODUCTION
-${creatorName} introduces ${productName} and explains what it is.
+PROMOTION STYLE
+${promotion}
 
+SCENE 2 — PRODUCT INTRODUCTION
 Product description:
 ${description}
 
