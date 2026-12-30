@@ -446,7 +446,15 @@ function renderProductLibrary() {
       productDescription.value = product.description || "";
       productBenefits.value = product.benefits || "";
       promotionStyle.value = product.promotion || "";
+if (product.image) {
+  productImagePreview.innerHTML = "";
 
+  const image = document.createElement("img");
+  image.src = product.image;
+  image.alt = "Product preview";
+
+  productImagePreview.appendChild(image);
+}
       previewProductName.textContent = product.name || "Your Product";
       previewProductBrand.textContent = product.brand || "No brand added";
       previewProductCategory.textContent = product.category || "Not selected";
