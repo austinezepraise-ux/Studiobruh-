@@ -481,15 +481,15 @@ saveProductButton.addEventListener("click", function () {
   const products = getSavedProducts();
 
   const productProfile = {
-    id: editingProductId || "product-" + Date.now(),
-    name: name,
-    brand: productBrand.value.trim(),
-    category: productCategory.value,
-    description: productDescription.value.trim(),
-    benefits: productBenefits.value.trim(),
-    promotion: promotionStyle.value
-  };
-
+  id: editingProductId || "product-" + Date.now(),
+  name: name,
+  brand: productBrand.value.trim(),
+  category: productCategory.value,
+  description: productDescription.value.trim(),
+  benefits: productBenefits.value.trim(),
+  promotion: promotionStyle.value,
+  image: productImagePreview.querySelector("img")?.src || ""
+};
   const existingIndex = products.findIndex(
     product => product.id === productProfile.id
   );
