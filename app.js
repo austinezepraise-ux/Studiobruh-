@@ -730,7 +730,8 @@ ${personality}
 
 SPEAKING STYLE
 ${speakingStyle}
-
+ACCENT
+${accent}
 PRODUCT
 ${productName}
 
