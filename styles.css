@@ -692,10 +692,11 @@ footer {
     gap: 12px;
   }
 
-  .hero h2 {
-    font-size: 32px;
-    line-height: 1.15;
-  }
+    .hero h2 {
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    }
 
   .main-content {
     padding: 20px 14px;
