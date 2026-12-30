@@ -748,6 +748,8 @@ PROMOTION STYLE
 ${promotion}
 
 SCENE 2 — PRODUCT INTRODUCTION
+${creatorName} introduces ${productName} using a ${promotion.toLowerCase()} approach.
+
 Product description:
 ${description}
 
