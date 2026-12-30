@@ -268,7 +268,7 @@ saveCreatorButton.addEventListener("click", function () {
     editingCreatorId = creatorProfile.id;
 
     renderCreatorLibrary();
-
+loadVideoOptions();
     alert("Creator saved successfully!");
 
   } catch (error) {
