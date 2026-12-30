@@ -742,8 +742,13 @@ SCENE 1 — THE HOOK
 ${creatorName} opens with an engaging introduction that captures the viewer's attention.
 
 Suggested opening:
-"Okay, let me show you something interesting!"
-
+personality.toLowerCase().includes("energetic")
+  ? "Hey! I'm excited to show you this!"
+  : personality.toLowerCase().includes("professional")
+  ? "Today, I'd like to introduce you to something worth exploring."
+  : personality.toLowerCase().includes("calm")
+  ? "Let me take a moment to show you something interesting."
+  : "Okay, let me show you something interesting!"
 PROMOTION STYLE
 ${promotion}
 
