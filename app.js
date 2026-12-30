@@ -520,6 +520,7 @@ saveProductButton.addEventListener("click", function () {
     productStatus.textContent = "CAMPAIGN SAVED ✓";
 
     renderProductLibrary();
+loadVideoOptions();
 
     alert("Product campaign saved successfully!");
 
