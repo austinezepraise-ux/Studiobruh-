@@ -732,11 +732,11 @@ footer {
     height: 42px;
     flex-shrink: 0;
     }
-    .tool-card {
-    min-height: 135px;
-    padding: 18px;
-    border-radius: 16px;
-    }
+      .tool-card {
+    min-height: 115px;
+    padding: 14px;
+    border-radius: 15px;
+      }
     .tool-grid {
     gap: 12px;
     }
