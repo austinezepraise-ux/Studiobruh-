@@ -185,7 +185,15 @@ function renderCreatorLibrary() {
       creatorPersonality.value = creator.personality || "";
       creatorVoice.value = creator.speakingStyle || "";
       creatorAccent.value = creator.accent || "";
+if (creator.image) {
+  creatorImagePreview.innerHTML = "";
 
+  const image = document.createElement("img");
+  image.src = creator.image;
+  image.alt = "Creator reference image";
+
+  creatorImagePreview.appendChild(image);
+}
       previewCreatorName.textContent =
         creator.name || "Your Creator";
 
