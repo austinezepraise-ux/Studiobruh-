@@ -225,13 +225,14 @@ saveCreatorButton.addEventListener("click", function () {
   const creators = getSavedCreators();
 
   const creatorProfile = {
-    id: editingCreatorId || "creator-" + Date.now(),
-    name: name,
-    description: creatorDescription.value.trim(),
-    personality: creatorPersonality.value,
-    speakingStyle: creatorVoice.value,
-    accent: creatorAccent.value
-  };
+  id: editingCreatorId || "creator-" + Date.now(),
+  name: name,
+  description: creatorDescription.value.trim(),
+  personality: creatorPersonality.value,
+  speakingStyle: creatorVoice.value,
+  accent: creatorAccent.value,
+  image: creatorImagePreview.querySelector("img")?.src || ""
+};
 
   const existingIndex = creators.findIndex(
     creator => creator.id === creatorProfile.id
