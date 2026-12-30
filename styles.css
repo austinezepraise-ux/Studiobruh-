@@ -537,8 +537,10 @@ footer {
   }
 
   .hero {
-    padding: 26px 21px;
-    min-height: 280px;
+  padding: 18px;
+  min-height: auto;
+  gap: 12px;
+  border-radius: 20px;
   }
 
   .hero-art {
