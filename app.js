@@ -768,7 +768,7 @@ VIDEO SETTINGS
 Format: ${videoFormat.value}
 Duration: ${videoDuration.value}
 Mood: ${tone}
-
+Accent: ${accent}
 IMPORTANT:
 Review all product statements before publishing. Only use claims that are accurate and supported by reliable product information.
 
