@@ -906,5 +906,5 @@ function loadVideoProject() {
 }
 
 loadVideoProject();
-
+alert("STUDIOBRUH JavaScript loaded!");
 console.log("STUDIOBRUH loaded successfully!");
