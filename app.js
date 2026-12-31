@@ -597,6 +597,13 @@ const videoScript = document.getElementById("videoScript");
 
 const prepareVideoButton = document.getElementById("prepareVideo");
 const sceneTitle = document.getElementById("sceneTitle");
+console.log("Scene Builder elements:", {
+  sceneTitle,
+  sceneDescription,
+  sceneDuration,
+  addSceneButton,
+  sceneList
+});
 const sceneDescription = document.getElementById("sceneDescription");
 const sceneDuration = document.getElementById("sceneDuration");
 const addSceneButton = document.getElementById("addScene");
