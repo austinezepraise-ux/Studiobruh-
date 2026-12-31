@@ -777,14 +777,7 @@ SCENE 4 — CALL TO ACTION
 The creator invites viewers to learn more about the product.
 
 Suggested line:
-personality.toLowerCase().includes("energetic")
-  ? "Don't miss out! Go check it out today!"
-  : personality.toLowerCase().includes("professional")
-  ? "Explore the product details to learn more."
-  : personality.toLowerCase().includes("calm")
-  ? "Feel free to take a closer look whenever you're ready."
-  : "If this sounds interesting to you, check out the product details!"
-
+${closingLine}
 VIDEO SETTINGS
 Format: ${videoFormat.value}
 Duration: ${videoDuration.value}
