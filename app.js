@@ -716,7 +716,23 @@ const accent = savedCreator.accent || "Neutral English";
     savedCreator.speakingStyle || "Conversational";
 
   const tone = videoTone.value;
+const openingLine =
+  personality.toLowerCase().includes("energetic")
+    ? "Hey! I'm excited to show you this!"
+    : personality.toLowerCase().includes("professional")
+    ? "Today, I'd like to introduce you to something worth exploring."
+    : personality.toLowerCase().includes("calm")
+    ? "Let me take a moment to show you something interesting."
+    : "Okay, let me show you something interesting!";
 
+const closingLine =
+  personality.toLowerCase().includes("energetic")
+    ? "Don't miss out! Go check it out today!"
+    : personality.toLowerCase().includes("professional")
+    ? "Explore the product details to learn more."
+    : personality.toLowerCase().includes("calm")
+    ? "Feel free to take a closer look whenever you're ready."
+    : "If this sounds interesting to you, check out the product details!";
   const script = `VIDEO SCRIPT DRAFT
 
 VIDEO CONCEPT
