@@ -384,7 +384,32 @@
         <p><strong>Duration:</strong> <span id="previewVideoDuration">Not selected</span></p>
         <p><strong>Mood:</strong> <span id="previewVideoTone">Not selected</span></p>
       </div>
+<div class="scene-builder">
+  <h3>🎬 Scene Builder</h3>
+  <p>Break your video into individual scenes.</p>
 
+  <label for="sceneTitle">Scene title</label>
+  <input id="sceneTitle" type="text" placeholder="Example: Product introduction">
+
+  <label for="sceneDescription">What happens in this scene?</label>
+  <textarea id="sceneDescription" placeholder="Describe the creator's actions and what viewers see..."></textarea>
+
+  <label for="sceneDuration">Scene duration</label>
+  <select id="sceneDuration">
+    <option value="5 seconds">5 seconds</option>
+    <option value="10 seconds">10 seconds</option>
+    <option value="15 seconds">15 seconds</option>
+    <option value="20 seconds">20 seconds</option>
+  </select>
+
+  <button class="primary-button" id="addScene" type="button">
+    + ADD SCENE
+  </button>
+
+  <div id="sceneList">
+    <p>No scenes added yet.</p>
+  </div>
+</div>
       <label for="videoScript">Video script draft</label>
       <textarea id="videoScript" placeholder="Your prepared script will appear here..." rows="9"></textarea>
 
