@@ -596,7 +596,13 @@ const videoTone = document.getElementById("videoTone");
 const videoScript = document.getElementById("videoScript");
 
 const prepareVideoButton = document.getElementById("prepareVideo");
+const sceneTitle = document.getElementById("sceneTitle");
+const sceneDescription = document.getElementById("sceneDescription");
+const sceneDuration = document.getElementById("sceneDuration");
+const addSceneButton = document.getElementById("addScene");
+const sceneList = document.getElementById("sceneList");
 
+let videoScenes = [];
 const previewVideoTitle = document.getElementById("previewVideoTitle");
 const previewVideoCreator = document.getElementById("previewVideoCreator");
 const previewVideoProduct = document.getElementById("previewVideoProduct");
