@@ -688,7 +688,7 @@ videoProduct.addEventListener("change", function () {
 loadVideoOptions();
 
 // SCENE BUILDER
-
+alert("Scene Builder JavaScript is running!");
 addSceneButton.addEventListener("click", function () {
   const title = sceneTitle.value.trim();
   const description = sceneDescription.value.trim();
