@@ -680,7 +680,44 @@ videoProduct.addEventListener("change", function () {
 
 loadVideoOptions();
 
+// SCENE BUILDER
 
+addSceneButton.addEventListener("click", function () {
+  const title = sceneTitle.value.trim();
+  const description = sceneDescription.value.trim();
+  const duration = sceneDuration.value;
+
+  if (!title || !description) {
+    alert("Please enter a scene title and description.");
+    return;
+  }
+
+  videoScenes.push({
+    title: title,
+    description: description,
+    duration: duration
+  });
+
+  sceneList.innerHTML = "";
+
+  videoScenes.forEach(function (scene, index) {
+    const sceneCard = document.createElement("div");
+    sceneCard.className = "scene-card";
+
+    const heading = document.createElement("h4");
+    heading.textContent = "SCENE " + (index + 1) + " — " + scene.title;
+
+    const details = document.createElement("p");
+    details.textContent = scene.description + " (" + scene.duration + ")";
+
+    sceneCard.appendChild(heading);
+    sceneCard.appendChild(details);
+    sceneList.appendChild(sceneCard);
+  });
+
+  sceneTitle.value = "";
+  sceneDescription.value = "";
+});
 
 // PREPARE VIDEO SCRIPT
 
